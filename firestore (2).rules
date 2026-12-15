@@ -1,0 +1,18 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // STEP 2: replace with YOUR admin email (the person who approves stories)
+    function isAdmin() { return request.auth != null && request.auth.token.email == "ADMIN_EMAIL@example.com"; }
+    match /stories/{id} {
+      allow read: if resource.data.status == "approved" || isAdmin() || (request.auth != null && resource.data.uid == request.auth.uid);
+      allow create: if request.auth != null && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == "pending" && request.resource.data.consent == true
+        && request.resource.data.text.size() < 800;
+      allow update, delete: if isAdmin();
+    }
+    match /profiles/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+      allow read: if isAdmin();
+    }
+  }
+}

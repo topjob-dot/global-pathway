@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Portal | Global Pathway</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head><body>
+<header><div class="wrap"><div class="glass"><a class="brand" href="index.html">Global <b>Pathway</b></a><div class="hd"><button class="btn" id="out" hidden>Log out</button><a class="btn" href="index.html">Home</a></div></div></div></header>
+<main class="wrap" style="padding:120px 20px 60px;max-width:560px">
+  <p class="msg" id="cfg" hidden>Firebase is not set up yet. Fill in assets/firebase-config.js.</p>
+
+  <div class="glass" id="authBox" style="padding:24px">
+    <h2 id="authTitle">Log in</h2>
+    <label>Email</label><input id="em" type="email" autocomplete="email">
+    <label>Password (6+ characters)</label><input id="pw" type="password" autocomplete="current-password">
+    <button class="btn p" id="go" style="width:100%">Log in</button>
+    <p class="msg" id="am"></p>
+    <button class="btn" id="sw" style="width:100%;margin-top:8px">New here? Create account</button>
+    <button class="btn" id="fg" style="width:100%;margin-top:8px">Forgot password</button>
+  </div>
+
+  <div id="app" hidden>
+    <div class="tabs"><button class="btn on" data-t="me">My story</button><button class="btn" data-t="adm" id="admTab" hidden>Approve stories</button></div>
+    <div class="glass" id="me" style="padding:24px">
+      <h2>Share your success story</h2>
+      <p class="sub">Only share a real experience. Our team checks every story before it goes public.</p>
+      <label>Your name (or first name)</label><input id="nm">
+      <label>Job / role</label><input id="jb">
+      <label>City in Canada</label><input id="ct">
+      <label>Your story (max 700 characters)</label><textarea id="tx" rows="5" maxlength="700"></textarea>
+      <label>Photo (optional)</label><input id="ph" type="file" accept="image/*">
+      <label style="display:flex;gap:10px;align-items:flex-start"><input id="cs" type="checkbox" style="width:auto;min-height:0;margin-top:4px">I confirm this story is true and I agree to it being published with my name and photo.</label>
+      <button class="btn p" id="sub" style="width:100%;margin-top:12px">Submit for approval</button>
+      <p class="msg" id="sm"></p>
+    </div>
+    <div id="adm" hidden class="grid"></div>
+  </div>
+</main>
+<script type="module">
+import { fb, configured } from "./assets/firebase-config.js";
+const $ = s => document.querySelector(s), esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const t = localStorage.getItem("gp-theme"); if (t) document.documentElement.dataset.theme = t;
+if (!configured) { $("#cfg").hidden = false; }
+const f = await fb(); let reg = false;
+if (f) {
+  $("#sw").onclick = () => { reg = !reg; $("#authTitle").textContent = $("#go").textContent = reg ? "Create account" : "Log in"; $("#sw").textContent = reg ? "Have an account? Log in" : "New here? Create account"; };
+  $("#go").onclick = async () => { try { $("#am").textContent = ""; await (reg ? f.createUserWithEmailAndPassword : f.signInWithEmailAndPassword)(f.auth, $("#em").value.trim(), $("#pw").value); } catch (e) { $("#am").textContent = "Could not continue: " + e.code.replace("auth/", "").replaceAll("-", " "); } };
+  $("#fg").onclick = async () => { try { await f.sendPasswordResetEmail(f.auth, $("#em").value.trim()); $("#am").textContent = "Reset email sent."; } catch { $("#am").textContent = "Enter your email first."; } };
+  $("#out").onclick = () => f.signOut(f.auth);
+  document.querySelectorAll(".tabs .btn").forEach(b => b.onclick = () => { document.querySelectorAll(".tabs .btn").forEach(x => x.classList.toggle("on", x === b)); $("#me").hidden = b.dataset.t !== "me"; $("#adm").hidden = b.dataset.t !== "adm"; if (b.dataset.t === "adm") loadAdmin(); });
+  f.onAuthStateChanged(f.auth, u => { $("#authBox").hidden = !!u; $("#app").hidden = !u; $("#out").hidden = !u; if (u) $("#admTab").hidden = false; });
+  const shrink = file => new Promise(r => { if (!file) return r(""); const i = new Image(); i.onload = () => { const s = 320 / Math.max(i.width, i.height, 320), c = document.createElement("canvas"); c.width = i.width * s; c.height = i.height * s; c.getContext("2d").drawImage(i, 0, 0, c.width, c.height); r(c.toDataURL("image/jpeg", .7)); }; i.src = URL.createObjectURL(file); });
+  $("#sub").onclick = async () => {
+    const m = $("#sm"), v = id => $(id).value.trim();
+    if (!v("#nm") || !v("#jb") || !v("#ct") || v("#tx").length < 40) return m.textContent = "Fill all fields (story at least 40 characters).";
+    if (!$("#cs").checked) return m.textContent = "Please confirm the story is true.";
+    try { await f.addDoc(f.collection(f.db, "stories"), { uid: f.auth.currentUser.uid, name: v("#nm"), job: v("#jb"), city: v("#ct"), text: v("#tx"), photo: await shrink($("#ph").files[0]), consent: true, status: "pending", createdAt: f.serverTimestamp() }); m.textContent = "Thank you! Your story is waiting for approval."; ["#nm","#jb","#ct","#tx"].forEach(i => $(i).value = ""); }
+    catch { m.textContent = "Could not submit. Try again."; }
+  };
+  async function loadAdmin() {
+    const box = $("#adm"); box.innerHTML = "";
+    try {
+      const s = await f.getDocs(f.query(f.collection(f.db, "stories"), f.where("status", "==", "pending")));
+      if (s.empty) box.innerHTML = '<div class="glass note">No stories waiting.</div>';
+      s.forEach(d => { const x = d.data(), el = document.createElement("div"); el.className = "glass"; el.style.padding = "18px";
+        el.innerHTML = `${x.photo ? `<img src="${esc(x.photo)}" width="64" style="border-radius:50%">` : ""}<p><b>${esc(x.name)}</b> · ${esc(x.job)}, ${esc(x.city)}</p><p class="sub" style="margin:8px 0">${esc(x.text)}</p><p class="msg">Approve only after you have seen proof (offer letter or work permit).</p><div class="row"><button class="btn p" data-a="approved">Approve</button><button class="btn" data-a="rejected">Reject</button></div>`;
+        el.querySelectorAll("button").forEach(b => b.onclick = async () => { await f.updateDoc(f.doc(f.db, "stories", d.id), { status: b.dataset.a }); el.remove(); });
+        box.append(el); });
+    } catch { box.innerHTML = '<div class="glass note">Only the admin account can view this tab.</div>'; }
+  }
+}
+</script></body></html>
