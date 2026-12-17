@@ -117,7 +117,10 @@ input{width:100%;padding:13px 16px;margin:6px 0;border-radius:14px;border:1px so
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-firestore-compat.js"></script>
 <script>
 /* ===== EDIT HERE: paste your image links and Firebase keys ===== */
-var IMG={hero:"",truck:"",cats:{},jobs:[],people:[]}; /* jobs and people: lists of image links for the sliders */
+var IMG={hero:"",truck:"images/truck.jpg",
+cats:{"Healthcare":"images/healthcare.jpg","Construction":"images/construction.jpg","Agriculture":"images/agriculture.jpg","Hospitality":"images/hospitality.jpg","IT and Tech":"images/it-tech.jpg","Warehousing":"images/warehousing.jpg","Education":"images/education.jpg","Cleaning and Care":"images/cleaning-care.jpg"},
+jobs:["images/healthcare.jpg","images/construction.jpg","images/agriculture.jpg","images/hospitality.jpg","images/it-tech.jpg","images/warehousing.jpg","images/education.jpg","images/cleaning-care.jpg"],
+people:["images/candidate1.jpg","images/candidate2.jpg","images/candidate3.jpg","images/candidate4.jpg","images/candidate5.jpg","images/candidate6.jpg"]};
 var CONTACT={email:"info@yourdomain.com",whatsapp:"254700000000"}; /* WhatsApp number: country code, no + */ /* example: cats:{"Healthcare":"https://.../nurse.jpg"} */
 var FIREBASE_CONFIG={apiKey:"YOUR_API_KEY",authDomain:"YOUR_PROJECT.firebaseapp.com",projectId:"YOUR_PROJECT_ID",appId:"YOUR_APP_ID"};
 /* =============================================================== */
