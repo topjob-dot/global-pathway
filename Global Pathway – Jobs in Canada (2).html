@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Global Pathway – Jobs in Canada</title>
+<meta name="claude:search" content="Website for Global Pathway, an agency that connects job seekers with employers in Canada. Shows the application procedure, required documents, timeline, job categories, truck driver jobs and success stories, with client login, light and dark themes and glass-style animations. Similar to a recruitment or immigration jobs agency site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6fb;--tx:#0f1b2d;--mu:#55627a;--gl:rgba(255,255,255,.55);--gb:rgba(255,255,255,.7);--ac:#d62839;--ac2:#2f6bff;--sh:0 10px 40px rgba(20,40,90,.12);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#070b14;--tx:#eef2fb;--mu:#9aa8c4;--gl:rgba(30,40,64,.5);--gb:rgba(255,255,255,.12);--sh:0 10px 40px rgba(0,0,0,.5);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#070b14;--tx:#eef2fb;--mu:#9aa8c4;--gl:rgba(30,40,64,.5);--gb:rgba(255,255,255,.12);--sh:0 10px 40px rgba(0,0,0,.5);color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 80px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden;transition:background .5s,color .5s}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.15;margin:0 0 .5em}
+.blob{position:fixed;border-radius:50%;filter:blur(80px);opacity:.45;z-index:-1;animation:fl 14s ease-in-out infinite alternate}
+.b1{width:340px;height:340px;background:var(--ac);top:-80px;left:-90px}.b2{width:380px;height:380px;background:var(--ac2);bottom:-100px;right:-100px;animation-delay:-6s}
+@keyframes fl{to{transform:translate(60px,80px) scale(1.15)}}
+.glass{background:var(--gl);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);border:1px solid var(--gb);box-shadow:var(--sh),inset 0 1px 0 rgba(255,255,255,.35);border-radius:24px}
+header{position:fixed;top:0;left:0;right:0;z-index:20;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 0}
+nav{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;max-width:1100px;margin:auto;border-radius:999px}
+.logo{font:800 1.1rem Sora;letter-spacing:-.02em}.logo b{color:var(--ac)}
+.nl{display:flex;gap:18px;font-size:.9rem}.nl a{color:var(--mu);text-decoration:none}.nl a:hover{color:var(--tx)}
+.btn{border:0;cursor:pointer;font:600 .9rem Inter;padding:11px 20px;border-radius:999px;color:#fff;background:linear-gradient(135deg,var(--ac),#ff5a5f);transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .3s;box-shadow:0 6px 20px rgba(214,40,57,.35)}
+.btn:hover{transform:scale(1.05)}.btn:active{transform:scale(.94)}
+.btn.g{background:var(--gl);color:var(--tx);box-shadow:none;border:1px solid var(--gb)}
+.ic{width:40px;height:40px;padding:0;font-size:1.1rem}
+.r{display:flex;gap:8px;align-items:center}
+@media(max-width:760px){.nl{display:none}}
+section{max-width:1100px;margin:auto;padding:70px 18px 10px}
+.hero{padding-top:calc(env(safe-area-inset-top,0px) + 130px);text-align:center}
+.hero h1{font-size:clamp(2.2rem,7vw,4.4rem);font-weight:800;letter-spacing:-.03em}
+.hero h1 span{background:linear-gradient(120deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:600px;margin:0 auto 26px;color:var(--mu);font-size:1.1rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:40px}
+.stats div{padding:18px 8px}.stats b{display:block;font:800 1.6rem Sora}.stats small{color:var(--mu)}
+.eyebrow{color:var(--ac);font:600 .8rem Inter;letter-spacing:.12em;text-transform:uppercase}
+h2{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{padding:22px;transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.card:hover{transform:translateY(-6px) scale(1.02)}
+.step{position:relative}.step .n{font:800 2rem Sora;color:var(--ac);opacity:.9}
+.step p,.card p,li{color:var(--mu);margin:.3em 0}
+.cat{padding:0;overflow:hidden;cursor:pointer;text-align:left;color:inherit;font:inherit;background:var(--gl)}
+.cat .im{height:150px;background:linear-gradient(135deg,var(--ac2),var(--ac)) center/cover}
+.cat .tx{padding:16px 18px 20px}.cat h3{margin:0 0 4px;font-size:1.1rem}.cat small{color:var(--mu)}
+.docs{list-style:none;padding:0;display:grid;gap:10px}
+.docs li{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;color:var(--tx)}
+.docs li:before{content:"✓";color:#fff;background:var(--ac2);border-radius:50%;min-width:24px;height:24px;display:grid;place-items:center;font-size:.8rem}
+.tl{position:relative;padding-left:26px;border-left:2px solid var(--gb);display:grid;gap:18px;margin-left:8px}
+.tl div{position:relative;padding:16px 18px}.tl div:before{content:"";position:absolute;left:-36px;top:22px;width:14px;height:14px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 5px var(--gb)}
+.tl b{font-family:Sora}.tl span{color:var(--ac);font-size:.85rem;font-weight:600;display:block}
+.truck{min-height:340px;border-radius:28px;overflow:hidden;position:relative;background:linear-gradient(135deg,#0b1d3a,#2f6bff 60%,#d62839) center/cover;display:flex;align-items:flex-end}
+.truck .glass{margin:16px;padding:24px;max-width:520px}
+.truck ul{padding-left:18px;margin:10px 0 16px}
+.q{padding:22px}.q i{display:block;margin:10px 0;color:var(--mu)}.q b{font-family:Sora}
+footer{max-width:1100px;margin:70px auto 30px;padding:26px 18px;text-align:center;color:var(--mu);font-size:.9rem}
+footer a{color:var(--mu);margin:0 10px;cursor:pointer;text-decoration:underline}
+.rv{opacity:0;transform:translateY(34px) scale(.97);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
+.rv.in{opacity:1;transform:none}
+.ov{position:fixed;inset:0;z-index:50;background:rgba(5,10,25,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:18px}
+.ov.on{display:flex;animation:fi .3s}
+.md{width:100%;max-width:520px;max-height:85vh;overflow:auto;padding:26px;animation:pop .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes fi{from{opacity:0}}@keyframes pop{from{transform:scale(.88) translateY(30px);opacity:0}}
+.md h3{font-size:1.4rem}.md p{color:var(--mu)}
+input{width:100%;padding:13px 16px;margin:6px 0;border-radius:14px;border:1px solid var(--gb);background:var(--gl);color:var(--tx);font:inherit}
+.tabs{display:flex;gap:8px;margin-bottom:14px}.msg{font-size:.85rem;color:var(--ac);min-height:1.3em}
+.ck{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:40;max-width:560px;margin:auto;padding:16px;display:none;gap:12px;align-items:center;flex-wrap:wrap;font-size:.85rem}
+.ck.on{display:flex;animation:pop .6s cubic-bezier(.34,1.56,.64,1)}
+#ld{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;text-align:center;transition:opacity .7s,visibility .7s}#ld.off{opacity:0;visibility:hidden}#ld b{font:800 4rem Sora}#ld small{color:var(--mu);letter-spacing:.2em}
+.bar{width:200px;height:4px;border-radius:9px;background:var(--gb);margin:14px auto;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .1s}
+.mq{overflow:hidden;margin:14px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}.mt{display:flex;gap:14px;width:max-content;animation:mv 40s linear infinite}.mt.rev{animation-direction:reverse}.mq:hover .mt{animation-play-state:paused}@keyframes mv{to{transform:translateX(-50%)}}
+.sl{width:230px;height:150px;border-radius:22px;background:linear-gradient(135deg,var(--ac2),var(--ac)) center/cover;display:flex;align-items:flex-end;padding:12px;color:#fff;font:600 .9rem Sora;box-shadow:var(--sh)}.sl.p{width:150px;height:190px;border-radius:75px 75px 22px 22px;background:linear-gradient(160deg,#2f6bff,#8a5cff) center/cover}
+.fab{position:fixed;right:16px;z-index:45;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:1.5rem;text-decoration:none;color:#fff;animation:pulse 2s ease-in-out infinite}.fe{bottom:calc(env(safe-area-inset-bottom,0px) + 84px);background:linear-gradient(135deg,#2f6bff,#7aa2ff);--g:47,107,255}.fw{bottom:calc(env(safe-area-inset-bottom,0px) + 20px);background:linear-gradient(135deg,#25d366,#128c7e);--g:37,211,102}
+@keyframes pulse{0%,100%{box-shadow:0 0 8px rgba(var(--g),.6),0 0 0 0 rgba(var(--g),.5)}50%{box-shadow:0 0 26px rgba(var(--g),.95),0 0 0 14px rgba(var(--g),0)}}
+.ck{padding-right:84px}.soc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.pay{padding:26px}.pf{display:none;margin-top:16px;padding:20px;overflow:hidden}.pf.on{display:block;animation:pop .6s cubic-bezier(.34,1.56,.64,1)}
+.av{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--ac),var(--ac2));display:grid;place-items:center;font:800 1.5rem Sora;color:#fff;float:left;margin-right:14px}.good{color:#1fa65a;font-weight:600}.shk{animation:sk .4s}@keyframes sk{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}.ld2{opacity:.6;pointer-events:none}
+.ts{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 80px);transform:translate(-50%,-20px);z-index:90;padding:12px 20px;opacity:0;transition:.5s cubic-bezier(.34,1.56,.64,1);border-radius:999px;pointer-events:none}.ts.on{opacity:1;transform:translate(-50%,0)}
+.step{cursor:pointer}.step small{color:var(--ac);font-weight:600}.hero h1 em{font:italic 600 1em 'Playfair Display',Georgia,serif}details{padding:16px 20px;margin:10px 0}summary{cursor:pointer;font-weight:600}details p{color:var(--mu);margin:8px 0 0}.md ul{color:var(--mu);padding-left:18px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="ld"><div><b id="pc">0</b><br><small>GLOBAL PATHWAY</small><div class="bar"><i id="bi"></i></div></div></div><div class="ts glass" id="ts"></div>
+<script>setTimeout(function(){var l=document.getElementById("ld");if(l)l.classList.add("off")},5000)</script>
+<a class="fab fe" id="fe" aria-label="Email us" target="_blank" rel="noopener">✉️</a><a class="fab fw" id="fw" aria-label="WhatsApp us" target="_blank" rel="noopener">💬</a>
+<div class="blob b1"></div><div class="blob b2"></div>
+<header><nav class="glass"><div class="logo">Global<b>Pathway</b></div>
+<div class="nl"><a href="#procedure">Procedure</a><a href="#documents">Documents</a><a href="#timeline">Timeline</a><a href="#jobs">Jobs</a><a href="#stories">Stories</a></div>
+<div class="r"><button class="btn g ic" id="th" aria-label="Toggle theme">◐</button><button class="btn" id="lg">Log in</button></div></nav></header>
+
+<section class="hero">
+<div class="eyebrow rv">Your route to work in Canada</div>
+<h1 class="rv">Build your future in <span><em>Canada</em></span></h1>
+<p class="rv">Global Pathway connects job seekers with trusted Canadian employers and guides you through every step of the application.</p>
+<div class="rv r" style="justify-content:center"><a href="#procedure"><button class="btn">See how it works</button></a><button class="btn g" data-open="login">Client login</button></div>
+<div class="stats rv"><div class="glass"><b data-count="2400" data-suf="+">0</b><small>Applicants placed</small></div><div class="glass"><b data-count="350" data-suf="+">0</b><small>Employers</small></div><div class="glass"><b data-count="10">0</b><small>Job categories</small></div></div>
+</section>
+
+<section style="padding-top:40px"><div class="eyebrow" style="text-align:center">Jobs and the people we place</div><div id="slides"></div></section>
+<section id="procedure"><div class="eyebrow">Application procedure</div><h2>How applying works</h2><div class="grid" id="steps"></div></section>
+<section id="documents"><div class="eyebrow">Required documentation</div><h2>Get these ready</h2><ul class="docs" id="docs"></ul></section>
+<section id="timeline"><div class="eyebrow">Timeline</div><h2>What to expect, and when</h2><div class="tl" id="tl"></div></section>
+<section id="jobs"><div class="eyebrow">Job categories</div><h2>Find your field</h2><div class="grid" id="cats"></div></section>
+<section id="truck"><div class="truck rv" id="truckBox"><div class="glass"><div class="eyebrow">Truck driver jobs</div><h2>Drive across Canada</h2><ul><li>Long-haul and local routes</li><li>Strong demand and competitive pay</li><li>Licence conversion guidance</li></ul><button class="btn" data-open="login">Apply as a driver</button></div></div></section>
+<section id="stories"><div class="eyebrow">Success stories</div><h2>People who made the move</h2><div class="grid" id="sto"></div></section>
+<section id="faq"><div class="eyebrow">FAQ</div><h2>Common questions</h2><details class="glass"><summary>How much does it cost?</summary><p>Fees are shown on your invoice. Only pay through our official channels and keep your transaction reference.</p></details><details class="glass"><summary>Do you guarantee a job?</summary><p>No. Employers and the government make the final decisions, but we prepare you and match you carefully.</p></details><details class="glass"><summary>Can I apply from Kenya?</summary><p>Yes. The whole process can be started online from Kenya.</p></details><details class="glass"><summary>How long does it take?</summary><p>Usually 4 to 5 months, depending on permit processing times.</p></details></section>
+<section id="account"><div class="eyebrow">Client account</div><h2>Verify your payment</h2><div class="pay glass rv"><p style="color:var(--mu)">Paste your invoice number and transaction reference. When the payment is confirmed, your profile is created and linked to it.</p><input id="inv" placeholder="Invoice number (e.g. INV-1001)"><input id="ref" placeholder="Transaction reference (e.g. TXN-DEMO1)"><button class="btn" id="pp">Pay with card or M-Pesa</button> <button class="btn g" id="vp">Verify and create profile</button><div class="msg" id="vm"></div><div class="pf glass" id="pf"></div></div></section>
+<footer class="glass">© 2026 Global Pathway. All rights reserved.<br><br><a data-open="privacy">Privacy</a><a data-open="cookies">Cookies</a><a data-open="terms">Terms &amp; Conditions</a></footer>
+
+<div class="ov" id="ov"><div class="md glass" id="md"></div></div>
+<div class="ck glass" id="ck"><span style="flex:1">We use cookies to improve your experience. <a data-open="cookies" style="text-decoration:underline;cursor:pointer">Learn more</a></span><button class="btn" id="ok">Accept</button></div>
+
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-app-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-auth-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://js.paystack.co/v1/inline.js"></script>
+<script>
+/* ===== EDIT HERE: paste your image links and Firebase keys ===== */
+var IMG={hero:"",truck:"",cats:{},jobs:[],people:[]}; /* jobs and people: lists of image links for the sliders */
+var CONTACT={email:"info@yourdomain.com",whatsapp:"254700000000"};
+var PAYSTACK={key:"pk_test_YOUR_PUBLIC_KEY",amount:15000,currency:"KES"}; /* amount in normal money, not cents. Use your PUBLIC key only */ /* WhatsApp number: country code, no + */ /* example: cats:{"Healthcare":"https://.../nurse.jpg"} */
+var FIREBASE_CONFIG={apiKey:"YOUR_API_KEY",authDomain:"YOUR_PROJECT.firebaseapp.com",projectId:"YOUR_PROJECT_ID",appId:"YOUR_APP_ID"};
+/* =============================================================== */
+var $=function(i){return document.getElementById(i)};
+var STEPS=[["Create your profile","Register and log in to your client account."],["Choose a job category","Pick the field that matches your skills."],["Upload documents","Submit your CV, ID and certificates."],["Employer matching","We match you with verified Canadian employers."],["Interview and offer","Attend interviews and receive a job offer."],["Visa and travel","We guide your work permit and travel plans."]];
+var DOCS=["Valid passport (at least 2 years validity)","Updated CV or résumé","Education certificates and transcripts","Work experience letters and references","Police clearance certificate","Medical examination results","Language test results (IELTS or CELPIP)","Passport-size photos"];
+var TL=[["Week 1","Registration and document review"],["Weeks 2–4","Employer matching and interviews"],["Weeks 5–8","Job offer and work permit application"],["Weeks 9–16","Permit processing, medicals and biometrics"],["Weeks 17–20","Travel preparation and arrival in Canada"]];
+var CATS=[["Healthcare","Nurses, caregivers, support workers"],["Construction","Builders, electricians, plumbers"],["Agriculture","Farm and greenhouse workers"],["Hospitality","Hotels, restaurants, kitchens"],["IT and Tech","Developers, support, analysts"],["Warehousing","Logistics and factory roles"],["Education","Teachers and assistants"],["Cleaning and Care","Housekeeping and facility care"]];
+var STO=[["Wanjiru M.","Registered Nurse, Alberta","The team guided me from documents to my first day. I started work in five months."],["Brian O.","Welder, Ontario","Clear steps and honest updates. My family joined me within a year."],["Amina H.","Caregiver, British Columbia","I was nervous, but the process was simple and the support was real."]];
+function h(a,f){return a.map(f).join("")}
+$("steps").innerHTML=h(STEPS,function(s,i){return '<div class="card glass step rv" data-step="'+i+'"><div class="n">0'+(i+1)+'</div><h3>'+s[0]+'</h3><p>'+s[1]+'</p><small>Tap to read more →</small></div>'});
+$("docs").innerHTML=h(DOCS,function(d){return '<li class="glass rv">'+d+'</li>'});
+$("tl").innerHTML=h(TL,function(t){return '<div class="glass rv"><span>'+t[0]+'</span><b>'+t[1]+'</b></div>'});
+$("cats").innerHTML=h(CATS,function(c,i){var u=(IMG.cats||{})[c[0]];return '<button class="card cat glass rv" data-cat="'+i+'"><div class="im"'+(u?' style="background-image:url('+u+')"':'')+'></div><div class="tx"><h3>'+c[0]+'</h3><small>'+c[1]+'</small></div></button>'});
+$("sto").innerHTML=h(STO,function(s){return '<div class="card glass q rv"><i>“'+s[2]+'”</i><b>'+s[0]+'</b><br><small>'+s[1]+'</small></div>'});
+if(IMG.truck)$("truckBox").style.backgroundImage="url("+IMG.truck+")";
+var DETAIL=[["Registration takes about 10 minutes. You create a secure client account with your email or a Google, Facebook or X login. Your profile becomes the place where documents, messages and progress are kept.",["Use an email you check daily","Fill in your name exactly as on your passport","Your profile is activated after payment is verified"]],["Choose the field that matches your real experience, such as healthcare, construction, agriculture or truck driving. Employers prefer applicants whose skills clearly match the role.",["You can pick one main and one backup category","Tap a category card to see typical roles","Our team may suggest a better fit"]],["Upload clear scans or photos of your documents. Everything is reviewed by our team for errors that could delay your permit.",["Passport, CV and certificates are the core set","Files should be readable and not cropped","We tell you quickly if something is missing"]],["We share your profile with verified Canadian employers who are hiring. You are only matched to real, active vacancies.",["Employers review your CV and experience","You may get more than one match","We never share your documents without your approval"]],["Interviews are usually online. We help you prepare with common questions and tips. A successful interview leads to a formal job offer letter.",["Test your internet and camera beforehand","Keep your documents nearby","Read the offer carefully before accepting"]],["With a job offer, we guide your work permit application, medicals and biometrics, then your travel plans and arrival in Canada.",["Permit times depend on the government","We help you book medicals and biometrics","You get a pre-departure checklist"]]];
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return"&#"+c.charCodeAt(0)+";"})}
+function toast(m){var t=$("ts");t.textContent=m;t.classList.add("on");setTimeout(function(){t.classList.remove("on")},2800)}
+$("fe").href="mailto:"+CONTACT.email+"?subject=Inquiry";$("fw").href="https://wa.me/"+CONTACT.whatsapp+"?text=Hello%20Global%20Pathway";
+function mk(items,cls){var s=items.map(function(it){return '<div class="sl '+cls+'"'+(it[1]?' style="background-image:url('+it[1]+')"':'')+'><span>'+it[0]+'</span></div>'}).join("");return '<div class="mq rv"><div class="mt '+(cls?"rev":"")+'">'+s+s+'</div></div>'}
+$("slides").innerHTML=mk(CATS.map(function(c,i){return [c[0],(IMG.jobs||[])[i]]}),"")+mk([1,2,3,4,5,6].map(function(i){return ["Candidate "+i,(IMG.people||[])[i-1]]}),"p");
+function countUp(){document.querySelectorAll("[data-count]").forEach(function(el){var T=+el.dataset.count,s=el.dataset.suf||"",t0=performance.now();(function f(t){var p=Math.min((t-t0)/1800,1);el.textContent=Math.floor(T*(1-Math.pow(1-p,3))).toLocaleString()+s;if(p<1)requestAnimationFrame(f)})(t0)})}
+var pn=0,iv=setInterval(function(){pn=Math.min(100,pn+Math.ceil(Math.random()*8));$("pc").textContent=pn;$("bi").style.width=pn+"%";if(pn>=100){clearInterval(iv);setTimeout(function(){$("ld").classList.add("off");countUp()},300)}},45);
+function vstate(m,bad){var e=$("vm");e.textContent=m;e.style.color=bad?"var(--ac)":"#1fa65a";if(bad){var b=$("vp");b.classList.remove("shk");void b.offsetWidth;b.classList.add("shk")}}
+function showPf(p,ref,inv){var pf=$("pf");pf.innerHTML='<div class="av">'+esc((p.name||"C").charAt(0))+'</div><b style="font-family:Sora">'+esc(p.name||"Client")+'</b><br><span class="good">● Payment confirmed</span><p style="clear:both;margin:12px 0 0">Client ID: GP-'+esc(ref.slice(-6).toUpperCase())+'<br>Invoice: '+esc(inv)+'<br>Reference: '+esc(ref)+'<br>Amount: '+esc(p.amount||"")+'<br>Status: Active</p>';pf.classList.add("on");vstate("Payment verified. Your profile is ready.");toast("Profile created ✓")}
+$("vp").onclick=function(){var inv=$("inv").value.trim(),ref=$("ref").value.trim(),b=$("vp");if(!inv||!ref)return vstate("Enter both the invoice number and the transaction reference.",1);b.classList.add("ld2");b.textContent="Checking payment…";function done(){b.classList.remove("ld2");b.textContent="Verify and create profile"}
+if(demo)return setTimeout(function(){done();if(inv==="INV-1001"&&ref==="TXN-DEMO1")showPf({name:"Demo Client",amount:"KES 15,000"},ref,inv);else vstate("No successful payment found for these details. (Demo: try INV-1001 and TXN-DEMO1)",1)},1200);
+if(!user){done();return vstate("Please log in first, then verify your payment.",1)}
+db.collection("payments").doc(ref).get().then(function(d){var p=d.data();if(!d.exists||p.invoice!==inv||p.status!=="success"){done();return vstate("No successful payment found for these details.",1)}if(p.claimedBy&&p.claimedBy!==user.uid){done();return vstate("This payment is already linked to another account.",1)}return db.collection("profiles").doc(user.uid).set({name:p.name||user.displayName||"",email:user.email||"",invoice:inv,paymentRef:ref,amount:p.amount||"",status:"active",createdAt:firebase.firestore.FieldValue.serverTimestamp()}).then(function(){done();showPf(p,ref,inv)})}).catch(function(x){done();vstate(x.message,1)})};
+$("pp").onclick=function(){if(!window.PaystackPop)return vstate("The payment window is not available here. It works once the site is on your own hosting.",1);if(!user)return vstate("Please log in first so the payment is linked to your account.",1);var inv="INV-"+Date.now().toString().slice(-6),ref="GP-"+Date.now();PaystackPop.setup({key:PAYSTACK.key,email:user.email,amount:PAYSTACK.amount*100,currency:PAYSTACK.currency,ref:ref,metadata:{invoice:inv,uid:user.uid},callback:function(r){$("inv").value=inv;$("ref").value=r.reference;toast("Payment received. Confirming…");setTimeout(function(){$("vp").click()},4000)},onClose:function(){toast("Payment window closed")}}).openIframe()};
+/* reveal on scroll */
+var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.12});
+document.querySelectorAll(".rv").forEach(function(el,i){el.style.transitionDelay=(i%4)*70+"ms";io.observe(el)});
+/* theme */
+var root=document.documentElement;
+try{var t=localStorage.getItem("gp-theme");if(t)root.dataset.theme=t}catch(e){}
+$("th").onclick=function(){var d=root.dataset.theme==="dark"||(!root.dataset.theme&&matchMedia("(prefers-color-scheme:dark)").matches);root.dataset.theme=d?"light":"dark";try{localStorage.setItem("gp-theme",root.dataset.theme)}catch(e){}};
+/* cookies */
+var seen=false;try{seen=localStorage.getItem("gp-ck")}catch(e){}
+if(!seen)setTimeout(function(){$("ck").classList.add("on")},1200);
+$("ok").onclick=function(){$("ck").classList.remove("on");try{localStorage.setItem("gp-ck","1")}catch(e){}};
+/* modals */
+var LEGAL={privacy:["Privacy Policy","We collect the details you give us (name, contact, documents) only to match you with employers and process your application. We do not sell your data. You may ask us to access or delete your information at any time. Documents are stored securely and shared only with employers and authorities involved in your application."],cookies:["Cookie Policy","We use essential cookies to keep you logged in and remember your theme, and optional cookies to understand how the site is used. You can clear cookies in your browser settings at any time."],terms:["Terms &amp; Conditions","Global Pathway provides job matching and application guidance. We do not guarantee job offers or visa approval, as these are decided by employers and government authorities. You agree to provide true and complete information. We never ask you to pay anyone other than through our official channels."]};
+function open(html){$("md").innerHTML=html+'<p style="text-align:right"><button class="btn g" id="cl">Close</button></p>';$("ov").classList.add("on");$("cl").onclick=close}
+function close(){$("ov").classList.remove("on")}
+$("ov").onclick=function(e){if(e.target===$("ov"))close()};
+document.addEventListener("click",function(e){var o=e.target.closest("[data-open]"),c=e.target.closest("[data-cat]");
+if(o){var k=o.dataset.open;if(k==="login")loginUI();else open("<h3>"+LEGAL[k][0]+"</h3><p>"+LEGAL[k][1]+"</p>")}
+var sp=e.target.closest("[data-step]");if(sp){var d=STEPS[sp.dataset.step],dt=DETAIL[sp.dataset.step];open("<h3>"+d[0]+"</h3><p>"+dt[0]+"</p><ul>"+dt[1].map(function(l){return"<li>"+l+"</li>"}).join("")+"</ul>")}
+if(c){var x=CATS[c.dataset.cat];open("<h3>"+x[0]+" jobs</h3><p>"+x[1]+". Log in to see open positions, requirements and apply.</p><button class='btn' data-open='login'>Log in to apply</button>")}});
+/* Firebase login */
+var auth=null,db=null,user=null,demo=FIREBASE_CONFIG.apiKey==="YOUR_API_KEY";
+try{if(!demo&&window.firebase){firebase.initializeApp(FIREBASE_CONFIG);auth=firebase.auth();db=firebase.firestore();auth.onAuthStateChanged(function(u){user=u;if(u)toast("Welcome back");$("lg").textContent=u?"Sign out":"Log in";$("lg").dataset.u=u?"1":""})}}catch(e){}
+$("lg").onclick=function(){if($("lg").dataset.u&&auth){auth.signOut()}else loginUI()};
+var mode="in";
+function loginUI(){open('<h3>Client login</h3><div class="tabs"><button class="btn '+(mode==="in"?"":"g")+'" id="ti">Log in</button><button class="btn '+(mode==="up"?"":"g")+'" id="tu">Create account</button></div><input id="em" type="email" placeholder="Email" autocomplete="email"><input id="pw" type="password" placeholder="Password" autocomplete="current-password"><div class="msg" id="ms">'+(demo?"Demo mode: add your Firebase keys to turn login on.":"")+'</div><button class="btn" id="go">'+(mode==="in"?"Log in":"Sign up")+'</button> <button class="btn g" id="fp">Forgot password</button><div class="soc"><button class="btn g" data-p="google">Google</button><button class="btn g" data-p="facebook">Facebook</button><button class="btn g" data-p="twitter">X</button><button class="btn g" data-p="github">GitHub</button><button class="btn g" data-p="apple">Apple</button></div>');
+$("ti").onclick=function(){mode="in";loginUI()};$("tu").onclick=function(){mode="up";loginUI()};
+function say(m){$("ms").textContent=m}
+$("go").onclick=function(){if(!auth)return say("Firebase is not connected yet.");var e=$("em").value,p=$("pw").value;(mode==="in"?auth.signInWithEmailAndPassword(e,p):auth.createUserWithEmailAndPassword(e,p)).then(close).catch(function(x){say(x.message)})};
+document.querySelectorAll("[data-p]").forEach(function(b){b.onclick=function(){if(!auth)return say("Firebase is not connected yet.");var k=b.dataset.p,P={google:"GoogleAuthProvider",facebook:"FacebookAuthProvider",twitter:"TwitterAuthProvider",github:"GithubAuthProvider"},pr=k==="apple"?new firebase.auth.OAuthProvider("apple.com"):new firebase.auth[P[k]]();auth.signInWithPopup(pr).then(close).catch(function(x){say(x.message)})}});
+$("fp").onclick=function(){if(!auth)return say("Firebase is not connected yet.");auth.sendPasswordResetEmail($("em").value).then(function(){say("Reset email sent.")}).catch(function(x){say(x.message)})}}
+</script>
+</body>
+</html>
