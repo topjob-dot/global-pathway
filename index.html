@@ -132,7 +132,6 @@ input{width:100%;padding:13px 16px;margin:6px 0;border-radius:14px;border:1px so
 <section id="jobs"><div class="eyebrow">Job categories</div><h2>Find your field</h2><div class="grid" id="cats"></div></section>
 <section id="truck"><div class="truck rv" id="truckBox"><div class="glass"><div class="eyebrow">Truck driver jobs</div><h2>Drive across Canada</h2><ul><li>Long-haul and local routes</li><li>Strong demand and competitive pay</li><li>Licence conversion guidance</li></ul><button class="btn" data-open="login">Apply as a driver</button></div></div></section>
 <section id="stories"><div class="eyebrow">Success stories</div><h2>People who made the move</h2><div class="grid" id="sto"></div></section>
-<section id="proof"><div class="eyebrow">Real messages</div><h2>What clients say</h2><div id="shots"></div></section>
 <section id="faq"><div class="eyebrow">FAQ</div><h2>Common questions</h2><details class="glass"><summary>How much does it cost?</summary><p>Fees are shown on your invoice. Only pay through our official channels and keep your transaction reference.</p></details><details class="glass"><summary>Do you guarantee a job?</summary><p>No. Employers and the government make the final decisions, but we prepare you and match you carefully.</p></details><details class="glass"><summary>Can I apply from Kenya?</summary><p>Yes. The whole process can be started online from Kenya.</p></details><details class="glass"><summary>How long does it take?</summary><p>Usually 4 to 5 months, depending on permit processing times.</p></details></section>
 <footer class="glass">© 2026 Global Pathway. All rights reserved.<br><br><a data-open="privacy">Privacy</a><a data-open="cookies">Cookies</a><a data-open="terms">Terms &amp; Conditions</a></footer>
 
@@ -173,7 +172,6 @@ function toast(m){var t=$("ts");t.textContent=m;t.classList.add("on");setTimeout
 $("fe").href="mailto:"+CONTACT.email+"?subject=Inquiry";
 function mk(items,cls){var s=items.map(function(it){return '<div class="sl '+cls+'"'+(it[1]?' style="background-image:url('+it[1]+')"':'')+'><span>'+it[0]+'</span></div>'}).join("");return '<div class="mq rv"><div class="mt '+(cls?"rev":"")+'">'+s+s+'</div></div>'}
 $("slides").innerHTML=mk(CATS.map(function(c,i){return [c[0],(IMG.jobs||[])[i]]}),"")+mk([1,2,3,4,5,6].map(function(i){return ["Candidate "+i,(IMG.people||[])[i-1]]}),"p");
-$("shots").innerHTML=mk((SHOTS.length?SHOTS.map(function(u){return["",u]}):[1,2,3,4,5,6].map(function(i){return["Your screenshot "+i,""]})),"s");
 function countUp(){document.querySelectorAll("[data-count]").forEach(function(el){var T=+el.dataset.count,s=el.dataset.suf||"",t0=performance.now();(function f(t){var p=Math.min((t-t0)/1800,1);el.textContent=Math.floor(T*(1-Math.pow(1-p,3))).toLocaleString()+s;if(p<1)requestAnimationFrame(f)})(t0)})}
 var pn=0,iv=setInterval(function(){pn=Math.min(100,pn+Math.ceil(Math.random()*8));$("pc").textContent=pn;$("bi").style.width=pn+"%";if(pn>=100){clearInterval(iv);setTimeout(function(){$("ld").classList.add("off");countUp()},300)}},45);
 /* reveal on scroll */
